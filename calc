@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marc Nu Look Fashion Inc. - Kids Suit Size Finder</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    text-align: center; 
+    padding: 50px; 
+    background-color: #f5f5f5; 
+  }
+  input { padding: 5px; margin: 5px; width: 80px; }
+  button { padding: 10px 20px; margin-top: 10px; cursor: pointer; background-color: #333; color: white; border: none; border-radius: 5px; }
+  button:hover { background-color: #555; }
+  #result { margin-top: 20px; font-size: 20px; font-weight: bold; color: green; }
+  h1 { color: #333; }
+  p { color: #555; }
+  footer { margin-top: 50px; color: #777; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Marc Nu Look Fashion Inc.</h1>
+<h2>Kids Suit Size Finder</h2>
+<p>Enter your child's height and weight to find the perfect suit size.</p>
+
+<div>
+  <label>Height (ft):</label>
+  <input type="number" id="heightFt" min="3" max="6" step="1"> ft
+  <label>Height (in):</label>
+  <input type="number" id="heightIn" min="0" max="11" step="1"> in
+</div>
+
+<div>
+  <label>Weight (lbs):</label>
+  <input type="number" id="weight" min="25" max="130" step="1">
+</div>
+
+<button onclick="findSuitSize()">Find Size</button>
+
+<div id="result"></div>
+
+<footer>
+  &copy; 2025 Marc Nu Look Fashion Inc. All rights reserved. <br>
+  Visit us at <a href="https://www.marcnulookfashion.com" target="_blank">www.marcnulookfashion.com</a>
+</footer>
+
+<script>
+function findSuitSize() {
+    let ft = parseInt(document.getElementById('heightFt').value);
+    let inch = parseInt(document.getElementById('heightIn').value);
+    let weight = parseInt(document.getElementById('weight').value);
+
+    if (isNaN(ft) || isNaN(inch) || isNaN(weight)) {
+        document.getElementById('result').innerText = "Please enter all fields!";
+        return;
+    }
+
+    let totalInches = (ft * 12) + inch;
+    let size = "";
+
+    if (totalInches >= 39 && totalInches <= 41 && weight <= 36) size = "4 / 4T";
+    else if (totalInches >= 42 && totalInches <= 44 && weight <= 42) size = "5 / 5T";
+    else if (totalInches >= 45 && totalInches <= 47 && weight <= 48) size = "6";
+    else if (totalInches >= 48 && totalInches <= 50 && weight <= 55) size = "6X / 7";
+    else if (totalInches >= 51 && totalInches <= 53 && weight <= 63) size = "8";
+    else if (totalInches >= 54 && totalInches <= 56 && weight <= 71) size = "10";
+    else if (totalInches >= 57 && totalInches <= 59 && weight <= 84) size = "12";
+    else if (totalInches >= 60 && totalInches <= 62 && weight <= 95) size = "14";
+    else if (totalInches >= 63 && totalInches <= 65 && weight <= 105) size = "16";
+    else if (totalInches >= 66 && totalInches <= 72 && weight <= 130) size = "18+ / Teen Large";
+    else size = "Height/weight out of range. Please check measurements.";
+
+    document.getElementById('result').innerText = 
+        "Suggested Suit Size: " + size + " (Height: " + ft + "’" + inch + "”, Weight: " + weight + " lbs)";
+}
+</script>
+
+</body>
+</html>
